@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# 1. Do NOT rewrite if the file or directory actually exists (e.g. sitemap.xml, N.WebIcon.png)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2. Allow direct access to sitemap.xml and robots.txt
+RewriteRule ^(sitemap\.xml|robots\.txt)$ - [L]
+
+# 3. Handle clean URLs for your PHP tool files
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\/]+)/?$ $1.php [L]
